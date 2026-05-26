@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags wagtailimages_tags %}
+
+{% block content %}
+    <div class="activities-page">
+        <h1>{{ page.hero_title }}</h1>
+        <p>{{ page.hero_description }}</p>
+        
+        <div class="intro">
+            <h2>{{ page.intro_heading }}</h2>
+            <p>{{ page.intro_description }}</p>
+        </div>
+
+        <div class="activities-list">
+            {% for activity in page.activities.all %}
+                <div class="activity-item">
+                    <h3>{{ activity.title }}</h3>
+                    <h4>{{ activity.subtitle }}</h4>
+                    <p>{{ activity.description }}</p>
+                    
+                    {% if activity.main_image %}
+                        {% image activity.main_image fill-800x600 %}
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}

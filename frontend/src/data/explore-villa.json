@@ -1,0 +1,33 @@
+{
+  "heading": "Explore the Villa",
+  "description": "Discover every corner of Maison Tropez, from the airy living spaces to the lush private grounds.",
+  "sections": [
+    {
+      "title": "Living Room",
+      "subtitle": "Airy & Light Filled",
+      "description": "The living room is designed to be the heart of the home; an inviting space to relax, connect, and entertain. With open layouts, warm textures, and abundant natural light, it effortlessly brings people together while offering the perfect setting for quiet moments and lively conversations alike.",
+      "image": "/images/living1.avif",
+      "thumbnails": [
+        { "image": "/images/living2.avif" }
+      ]
+    },
+    {
+      "title": "The Bedrooms",
+      "subtitle": "Deep Rest & Slow Mornings",
+      "description": "Four calm, private, and beautifully simple bedrooms designed for deep rest. Each space reflects the slow rhythm of the villa.",
+      "image": "/images/pic1.png"
+    },
+    {
+      "title": "Private Grounds",
+      "subtitle": "3,000m² of Peace",
+      "description": "Set within ancient oak forests and vineyards, the villa offers complete privacy and connection with nature.",
+      "image": "/images/outpic.png"
+    },
+    {
+      "title": "Poolside Rhythm",
+      "subtitle": "Unwind & Refresh",
+      "description": "The heated pool is the heart of slow summer days. Spend entire mornings lounging or cooling off in the crystal clear water.",
+      "image": "/images/poolpic.png"
+    }
+  ]
+}

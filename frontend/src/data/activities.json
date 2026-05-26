@@ -1,0 +1,45 @@
+{
+  "heading": "Plan Your Stay Around the Riviera Calendar",
+  "description": "The Riviera is alive all year round. From world-class sailing regattas to international film festivals and quiet seasonal markets.",
+  "intro": {
+    "heading": "What's happening in Saint-Tropez & the Riviera",
+    "description": "Your guide to unforgettable moments near the villa."
+  },
+  "activities": [
+    {
+      "title": "Les Voiles de Saint-Tropez",
+      "subtitle": "September - October",
+      "description": "The most prestigious sailing event on the Riviera. Hundreds of classic and modern yachts gather in the Gulf of Saint Tropez for a week of racing and celebration.",
+      "stats": ["Sailing", "Classic Yachts", "September"],
+      "image": "/images/b1.jpg"
+    },
+    {
+      "title": "Cannes Film Festival",
+      "subtitle": "May",
+      "description": "Experience the glamour and art of the world's most famous film festival, just a short drive along the coast from the peace of the villa.",
+      "stats": ["Glamour", "Film", "May"],
+      "image": "/images/b2.jpg"
+    },
+    {
+      "title": "Saint-Tropez Polo Club, Gassin",
+      "subtitle": "April - September",
+      "description": "High-goal polo matches in a beautiful setting just minutes from the villa. Enjoy the sport, the atmosphere, and the stunning views of Gassin.",
+      "stats": ["Sport", "Polo", "Summer"],
+      "image": "/images/b3.jpg"
+    },
+    {
+      "title": "Summer Festivals & Riviera Living",
+      "subtitle": "July - August",
+      "description": "From jazz under the stars to open-air concerts and local village festivals, the summer months are filled with music and culture.",
+      "stats": ["Music", "Festivals", "July/August"],
+      "image": "/images/dis5.png"
+    },
+    {
+      "title": "Sailing, Markets, Vineyards & Coastal Living",
+      "subtitle": "Year-round",
+      "description": "Explore the local markets of Saint-Tropez and Cogolin, visit world-class vineyards, or simply enjoy the coastal paths and hidden beaches.",
+      "stats": ["Local", "Wine", "Explore"],
+      "image": "/images/dis6.png"
+    }
+  ]
+}
