@@ -1,21 +1,18 @@
 import os
 
-search_dir = r"C:\Users\Admin\.gemini\antigravity\brain"
-term = "14.8348"
-
-print(f"Searching for '{term}' inside brain folder...")
-found = False
-
-for root, dirs, files in os.walk(search_dir):
+brain_dir = r"C:\Users\Admin\.gemini\antigravity-ide\brain"
+print("Scanning for 'out.html' in brain logs...")
+for root, dirs, files in os.walk(brain_dir):
     for f in files:
-        path = os.path.join(root, f)
-        try:
-            with open(path, 'r', encoding='utf-8', errors='ignore') as file:
-                if term in file.read():
-                    print(f"MATCH FOUND: {os.path.relpath(path, search_dir)}")
-                    found = True
-        except:
-            pass
-
-if not found:
-    print("No matches found in the brain folder.")
+        if f.endswith('.jsonl') or f.endswith('.txt'):
+            path = os.path.join(root, f)
+            try:
+                content = open(path, encoding='utf-8', errors='ignore').read()
+                if 'out.html' in content:
+                    print(f"Found in: {path}")
+                    # Print the lines containing it
+                    for line in content.splitlines():
+                        if 'out.html' in line:
+                            print("  ", line[:300])
+            except Exception as e:
+                pass

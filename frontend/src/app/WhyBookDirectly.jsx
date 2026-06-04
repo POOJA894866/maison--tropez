@@ -69,8 +69,8 @@ export default function WhyBookDirectly({ heading, image, btn1Text, btn2Text, be
             </div>
             
             <div className="why-buttons">
-              <a href="#booking" className="why-btn-primary">{btn1Text || "Book Now"}</a>
-              <a href="#location" className="why-btn-outline">{btn2Text || "Inquire"}</a>
+              <a href="/book-your-stay#booking" className="why-btn-primary">{btn1Text || "Book your stay"}</a>
+              <a href="/#queries" className="why-btn-outline">{btn2Text || "Inquire"}</a>
             </div>
           </div>
         </div>

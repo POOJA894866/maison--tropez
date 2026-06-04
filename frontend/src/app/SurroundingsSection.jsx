@@ -67,7 +67,7 @@ export default function SurroundingsSection({
                 style={{ objectFit: "cover" }}
               />
             </div>
-            <div className="sur-triangle" aria-hidden="true" />
+
           </div>
 
           <div className="sur-inner-col sur-inner-right">

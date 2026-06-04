@@ -30,11 +30,11 @@ export default function RetreatsGatheringsSection({
     <section className="rg-section">
       <div className="rg-inner">
 
-        {/* Left: STATIC — never animates */}
-        <div className="rg-content-col">
+        {/* Left: Content transitions with slides */}
+        <div className="rg-content-col" style={{ opacity: animating ? 0 : 1, transition: 'opacity 0.4s ease' }}>
           <span className="rg-label">{label}</span>
-          <h2 className="rg-heading">{heading}</h2>
-          <p className="rg-description">{description}</p>
+          <h2 className="rg-heading">{slide.heading || heading}</h2>
+          <p className="rg-description">{slide.description || description}</p>
           <div className="rg-buttons">
             <a href="#" className="rg-btn-primary">{button1Text}</a>
             <button onClick={handleNext} className="rg-btn-text rg-next-btn">

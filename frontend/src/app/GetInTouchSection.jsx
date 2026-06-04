@@ -1,3 +1,27 @@
+const DEFAULT_MAP_EMBED = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d46504.19937868435!2d6.490705270726925!3d43.2406805351871!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12cec901523f8905%3A0xd20e89f4dfad1cc5!2s83310%20Cogolin%2C%20France!5e0!3m2!1sen!2sin!4v1780052297323!5m2!1sen!2sin";
+
+function buildMapEmbedUrl(mapUrl) {
+  if (!mapUrl) return DEFAULT_MAP_EMBED;
+
+  try {
+    const url = new URL(mapUrl);
+    const hostname = url.hostname.replace(/^www\./, '');
+
+    if (hostname.endsWith('google.com') || hostname.endsWith('maps.app.goo.gl')) {
+      if (url.pathname.includes('/maps/embed')) {
+        return mapUrl;
+      }
+
+      const pathAndQuery = `${url.pathname}${url.search}`;
+      return `https://www.google.com/maps?q=${encodeURIComponent(pathAndQuery)}&output=embed`;
+    }
+  } catch (error) {
+    console.warn('Invalid map URL, falling back to default map embed:', mapUrl, error);
+  }
+
+  return DEFAULT_MAP_EMBED;
+}
+
 export default function GetInTouchSection({
   label,
   heading,
@@ -12,6 +36,8 @@ export default function GetInTouchSection({
   location,
   mapUrl,
 }) {
+  const mapEmbedSrc = buildMapEmbedUrl(mapUrl);
+
   return (
     <section className="git-section">
       <div className="git-inner">
@@ -36,8 +62,8 @@ export default function GetInTouchSection({
                 <span className="git-contact-label">{emailLabel || "Email"}</span>
               </div>
               <p className="git-contact-desc">{emailDesc || "For reservations and questions"}</p>
-              <a href={`mailto:${email || "natalie@dancesing.online"}`} className="git-contact-link">
-                {email || "natalie@dancesing.online"}
+              <a href="mailto:natalie@dancesing.online" className="git-contact-link">
+                natalie@dancesing.online
               </a>
             </div>
 
@@ -82,10 +108,18 @@ export default function GetInTouchSection({
           </div>
         </div>
 
-        {/* Right: Map Placeholder */}
+        {/* Right: Map Embed */}
         <div className="git-right">
-          <div className="git-map-placeholder">
-            {/* Map will be embedded here later */}
+          <div className="git-map-placeholder" style={{ overflow: 'hidden', borderRadius: '16px' }}>
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d46504.19937868434!2d6.4907052707269175!3d43.24068053518712!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12cec901523f8905%3A0xd20e89f4dfad1cc5!2s83310%20Cogolin%2C%20France!5e0!3m2!1sen!2sin!4v1780548713009!5m2!1sen!2sin" 
+              width="100%" 
+              height="100%" 
+              style={{ border: 0 }} 
+              allowFullScreen="" 
+              loading="lazy" 
+              referrerPolicy="no-referrer-when-downgrade">
+            </iframe>
           </div>
         </div>
 

@@ -3,7 +3,7 @@ import StepsSection from '../StepsSection';
 import WhyBookDirectly from '../WhyBookDirectly';
 
 import PlatformBookingSection from '../PlatformBookingSection';
-import GetInTouchSection from '../GetInTouchSection';
+import GetInTouchFormSection from '../GetInTouchFormSection';
 import ScrollReveal from '../ScrollReveal';
 import Image from 'next/image';
 
@@ -39,10 +39,12 @@ export default async function BookYourStayPage() {
     );
   }
 
-  const getImageUrl = (imageObj) => {
-    if (!imageObj || !imageObj.url) return null;
-    if (imageObj.url.startsWith('http')) return imageObj.url;
-    return `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000'}${imageObj.url}`;
+  const getMediaUrl = (objOrStr) => {
+    if (!objOrStr) return null;
+    const url = typeof objOrStr === 'string' ? objOrStr : objOrStr.url;
+    if (!url) return null;
+    if (url.startsWith('http')) return url;
+    return `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000'}${url}`;
   };
 
   return (
@@ -60,19 +62,26 @@ export default async function BookYourStayPage() {
             </p>
           </div>
           <div className="booking-hero-right">
-            <div className="macbook-mockup">
-              <div className="macbook-screen">
-                <Image
-                  src={getImageUrl(page.hero_image) || "/images/front.png"}
-                  alt="Maison Tropez View"
-                  fill
-                  className="macbook-screen-img"
-                  priority
-                  unoptimized
-                />
-                <div className="macbook-screen-card" />
+            <div className="cal-hero__laptop-frame">
+              <img 
+                src={getMediaUrl(page.hero_image) || "https://nnewsite.dancesing.online/images/calendar-macbook.avif"} 
+                alt="Maison Tropez platform on MacBook" 
+                loading="lazy" 
+                className="cal-hero__laptop-img"
+              />
+              <video 
+                src={getMediaUrl(page.hero_video_url) || "https://nnewsite.dancesing.online/video/Calendar-Display-View-May-8-12-13-30.mp4"} 
+                autoPlay 
+                loop 
+                muted 
+                playsInline 
+                preload="auto" 
+                aria-hidden="true" 
+                className="cal-hero__laptop-video"
+              ></video>
+              <div className="cal-hero__brand-chip">
+                <span aria-hidden="true" className="cal-hero__brand-dot"></span>Maison Tropez
               </div>
-              <div className="macbook-base" />
             </div>
           </div>
         </div>
@@ -114,20 +123,7 @@ export default async function BookYourStayPage() {
 
       {/* Get in Touch Section */}
       <div id="location">
-        <GetInTouchSection
-          label={page.git_label}
-          heading={page.git_heading}
-          subheading={page.git_subheading}
-          emailLabel={page.git_email_label}
-          emailDesc={page.git_email_desc}
-          email={page.git_email}
-          phoneLabel={page.git_phone_label}
-          phoneDesc={page.git_phone_desc}
-          phone={page.git_phone}
-          locationLabel={page.git_location_label}
-          location={page.git_location}
-          mapUrl={page.git_map_url}
-        />
+        <GetInTouchFormSection image={page.git_image} />
       </div>
     </main>
   );

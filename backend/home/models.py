@@ -3,6 +3,7 @@ from modelcluster.fields import ParentalKey
 from wagtail.models import Page, Orderable
 from wagtail.admin.panels import FieldPanel, InlinePanel, MultiFieldPanel, TabbedInterface, ObjectList
 from wagtail.api import APIField
+from wagtail.snippets.models import register_snippet
 
 from wagtail.images.api.fields import ImageRenditionField
 
@@ -1322,6 +1323,19 @@ class BookYourStayPage(Page):
         related_name='+',
         help_text="Hero Image"
     )
+    hero_video = models.ForeignKey(
+        'wagtaildocs.Document',
+        null=True, blank=True,
+        on_delete=models.SET_NULL,
+        related_name='+',
+        help_text="Calendar Preview Video File"
+    )
+
+    @property
+    def hero_video_url(self):
+        if self.hero_video:
+            return self.hero_video.url
+        return None
 
     # Booking Section
     book_label = models.CharField(max_length=255, blank=True, null=True, default="Book your Stay")
@@ -1366,6 +1380,7 @@ class BookYourStayPage(Page):
             FieldPanel('hero_heading'),
             FieldPanel('hero_description'),
             FieldPanel('hero_image'),
+            FieldPanel('hero_video'),
         ], heading="Hero Section"),
         MultiFieldPanel([
             FieldPanel('book_label'),
@@ -1414,6 +1429,7 @@ class BookYourStayPage(Page):
         APIField('hero_heading'),
         APIField('hero_description'),
         APIField('hero_image', serializer=ImageRenditionField('original')),
+        APIField('hero_video_url'),
         APIField('book_label'),
         APIField('book_heading'),
         APIField('book_description'),
@@ -1486,5 +1502,23 @@ class BookYourStayPageConfidenceItem(Orderable):
         APIField('image', serializer=ImageRenditionField('original')),
         APIField('text'),
     ]
+
+@register_snippet
+class ContactQuery(models.Model):
+    name = models.CharField(max_length=255)
+    phone = models.CharField(max_length=50, blank=True, null=True)
+    email = models.EmailField()
+    message = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    panels = [
+        FieldPanel('name'),
+        FieldPanel('phone'),
+        FieldPanel('email'),
+        FieldPanel('message'),
+    ]
+
+    def __str__(self):
+        return f"{self.name} - {self.email}"
 
 

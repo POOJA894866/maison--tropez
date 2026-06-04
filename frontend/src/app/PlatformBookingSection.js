@@ -12,10 +12,9 @@ export default function PlatformBookingSection({
   return (
     <section className="pbp-section">
       <div className="pbp-inner">
-        <div className="pbp-content-col">
+        <div className="pbp-text-content">
           <h2 className="pbp-heading">{heading}</h2>
           <p className="pbp-description">{description}</p>
-
           <div className="pbp-buttons">
             <a href={btn1Url} className="pbp-btn-primary" target="_blank" rel="noopener noreferrer">
               {btn1Text}

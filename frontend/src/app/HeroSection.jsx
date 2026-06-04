@@ -12,7 +12,7 @@ export default function HeroSection({ title, description, finePrint, imageUrl })
           <p className="hero-description">{description}</p>
 
           <div className="hero-buttons">
-            <a href="#" className="btn-primary">Check availability</a>
+            <a href="/#queries" className="btn-primary">Check availability</a>
             <a href="/#explore-villa" className="btn-secondary">Explore the villa</a>
           </div>
 

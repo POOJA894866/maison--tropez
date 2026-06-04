@@ -35,7 +35,7 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='homepage',
             name='olp_label',
-            field=models.CharField(blank=True, default='Outdoor Living & Pool', help_text='Small label above the heading', max_length=100, null=True),
+            field=models.CharField(blank=True, default='Essentials', help_text='Small label above the heading', max_length=100, null=True),
         ),
         migrations.AddField(
             model_name='homepage',

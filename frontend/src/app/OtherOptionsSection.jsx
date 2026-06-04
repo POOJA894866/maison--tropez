@@ -49,7 +49,7 @@ export default function OtherOptionsSection({
           </p>
           
           <div className="oor-buttons" style={{ display: 'flex', gap: '20px' }}>
-            <a href={buttonUrl || "#"} style={{ 
+            <a href={buttonUrl || "/book-your-stay#booking"} style={{ 
               background: '#6B8067', 
               color: '#fff', 
               padding: '18px 40px', 
@@ -60,9 +60,9 @@ export default function OtherOptionsSection({
               textDecoration: 'none',
               cursor: 'pointer',
               display: 'inline-block'
-            }}>{buttonText || "Book Now"}</a>
+            }}>{buttonText || "Book your stay"}</a>
             
-            <a href="#" style={{ 
+            <a href="/#queries" style={{ 
               background: 'transparent', 
               color: '#6B8067', 
               padding: '18px 40px', 

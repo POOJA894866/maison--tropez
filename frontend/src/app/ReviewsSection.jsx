@@ -79,7 +79,7 @@ export default function ReviewsSection({ heading, description, cmsReviews }) {
 
   return (
     <section className="rv-section">
-      <div className="rv-triangle" aria-hidden="true" />
+
       <div className="rv-inner">
         <div className="rv-header">
           <h2 className="rv-heading">{heading || 'A place guests return to'}</h2>

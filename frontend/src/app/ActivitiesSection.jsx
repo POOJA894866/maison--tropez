@@ -1,8 +1,61 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+
+const ActivityCarousel = ({ title, mainImgUrl, sideImg1, sideImg2 }) => {
+  const images = [sideImg1, mainImgUrl, sideImg2].filter(Boolean);
+  const [activeIndex, setActiveIndex] = useState(images.length > 1 ? 1 : 0);
+
+  useEffect(() => {
+    if (images.length <= 1) return;
+    const interval = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % images.length);
+    }, 2500);
+    return () => clearInterval(interval);
+  }, [images.length]);
+
+  if (images.length === 0) return null;
+  if (images.length === 1) {
+    return (
+      <div className="image-gallery-container">
+        <div className="main-image-featured" style={{ margin: '0 auto' }}>
+          <Image src={images[0]} alt={title} fill style={{ objectFit: 'cover' }} unoptimized />
+        </div>
+      </div>
+    );
+  }
+
+  const prevIndex = (activeIndex - 1 + images.length) % images.length;
+  const nextIndex = (activeIndex + 1) % images.length;
+
+  return (
+    <div className="image-gallery-container">
+      {images.length >= 3 && (
+        <div className="side-image-preview left" onClick={() => setActiveIndex(prevIndex)} style={{ cursor: 'pointer' }}>
+          <Image src={images[prevIndex]} alt={`${title} prev`} fill style={{ objectFit: 'cover' }} unoptimized />
+        </div>
+      )}
+      
+      <div className="main-image-featured">
+        <Image src={images[activeIndex]} alt={`${title} main`} fill style={{ objectFit: 'cover' }} unoptimized />
+      </div>
+
+      {images.length >= 3 && (
+        <div className="side-image-preview right" onClick={() => setActiveIndex(nextIndex)} style={{ cursor: 'pointer' }}>
+          <Image src={images[nextIndex]} alt={`${title} next`} fill style={{ objectFit: 'cover' }} unoptimized />
+        </div>
+      )}
+      
+      <div style={{ position: 'absolute', bottom: '-40px', left: 0, right: 0, display: 'flex', justifyContent: 'center', gap: '8px', zIndex: 10 }}>
+        {images.map((_, i) => (
+          <div key={i} onClick={() => setActiveIndex(i)} style={{ width: '8px', height: '8px', borderRadius: '50%', background: i === activeIndex ? '#5D765D' : '#ccc', cursor: 'pointer', transition: 'background 0.3s ease' }} />
+        ))}
+      </div>
+    </div>
+  );
+};
 
 const ActivitiesSection = ({ cmsData }) => {
   const [activeFilter, setActiveFilter] = useState('All');
@@ -134,7 +187,7 @@ const ActivitiesSection = ({ cmsData }) => {
           text-align: left;
         }
         .hero-title {
-          font-family: 'Lora', serif;
+          font-family: 'Abyssinica SIL', serif;
           font-size: 56px;
           font-weight: 400;
           line-height: 1.15;
@@ -142,7 +195,7 @@ const ActivitiesSection = ({ cmsData }) => {
           color: #1a1a1a;
         }
         .hero-desc {
-          font-family: 'Outfit', sans-serif;
+          font-family: 'Noto Sans', sans-serif;
           font-size: 16px;
           line-height: 1.8;
           color: #4A4A4A;
@@ -159,7 +212,7 @@ const ActivitiesSection = ({ cmsData }) => {
           border: 1px solid #5D765D;
           border-radius: 8px;
           color: #fff;
-          font-family: 'Outfit', sans-serif;
+          font-family: 'Noto Sans', sans-serif;
           font-weight: 500;
           cursor: pointer;
           transition: all 0.2s ease;
@@ -176,7 +229,7 @@ const ActivitiesSection = ({ cmsData }) => {
           background: transparent;
           border-radius: 8px;
           color: #5D765D;
-          font-family: 'Outfit', sans-serif;
+          font-family: 'Noto Sans', sans-serif;
           font-weight: 500;
           cursor: pointer;
           transition: all 0.2s ease;
@@ -216,15 +269,15 @@ const ActivitiesSection = ({ cmsData }) => {
           max-width: 600px;
         }
         .intro-heading {
-          font-family: 'Lora', serif;
-          font-size: 52px;
+          font-family: 'Abyssinica SIL', serif;
+          font-size: 48px;
           font-weight: 400;
           line-height: 1.15;
           color: #1a1a1a;
           margin-bottom: 24px;
         }
         .intro-subheading {
-          font-family: 'Outfit', sans-serif;
+          font-family: 'Noto Sans', sans-serif;
           font-size: 20px;
           font-weight: 400;
           color: #4A4A4A;
@@ -235,7 +288,7 @@ const ActivitiesSection = ({ cmsData }) => {
         .intro-right {
           flex: 1;
           max-width: 540px;
-          font-family: 'Outfit', sans-serif;
+          font-family: 'Noto Sans', sans-serif;
           font-size: 16px;
           line-height: 1.8;
           color: #4A4A4A;
@@ -261,7 +314,7 @@ const ActivitiesSection = ({ cmsData }) => {
           background: #fff;
           border-radius: 8px;
           color: #5D765D;
-          font-family: 'Outfit', sans-serif;
+          font-family: 'Noto Sans', sans-serif;
           font-weight: 500;
           font-size: 15px;
           cursor: pointer;
@@ -281,14 +334,14 @@ const ActivitiesSection = ({ cmsData }) => {
         }
         .activity-detail-block {
           position: relative;
-          padding: 80px 0 100px;
+          padding: 0 0 100px;
           border-bottom: 1px solid #EFEFEF;
         }
         .activity-detail-block:last-child {
           border-bottom: none;
         }
         .detail-top-label {
-          font-family: 'Outfit', sans-serif;
+          font-family: 'Noto Sans', sans-serif;
           font-size: 13px;
           font-weight: 700;
           text-transform: uppercase;
@@ -299,16 +352,16 @@ const ActivitiesSection = ({ cmsData }) => {
           text-align: center;
         }
         .detail-title {
-          font-family: 'Lora', serif;
-          font-size: 64px;
+          font-family: 'Abyssinica SIL', serif;
+          font-size: 48px;
           font-weight: 400;
           color: #1a1a1a;
-          margin-bottom: 20px;
-          line-height: 1.15;
+          margin-bottom: 24px;
           text-align: center;
         }
+
         .detail-subtitle {
-          font-family: 'Outfit', sans-serif;
+          font-family: 'Noto Sans', sans-serif;
           font-size: 18px;
           font-weight: 600;
           color: #1a1a1a;
@@ -325,35 +378,35 @@ const ActivitiesSection = ({ cmsData }) => {
           z-index: 1;
         }
         .side-image-preview {
-          flex: 0 0 280px;
-          height: 460px;
+          flex: 0 0 200px;
+          height: 320px;
           position: relative;
-          border-radius: 24px;
+          border-radius: 16px;
           overflow: hidden;
           opacity: 0.8;
           z-index: 1;
           transition: all 0.3s ease;
         }
         .side-image-preview.left {
-          margin-right: -100px;
+          margin-right: -40px;
         }
         .side-image-preview.right {
-          margin-left: -100px;
+          margin-left: -40px;
         }
         .main-image-featured {
-          flex: 0 0 800px;
-          height: 560px;
+          flex: 0 0 560px;
+          height: 380px;
           position: relative;
-          border-radius: 32px;
+          border-radius: 20px;
           overflow: hidden;
           z-index: 2;
-          box-shadow: 0 32px 64px rgba(0,0,0,0.12);
+          box-shadow: 0 20px 40px rgba(0,0,0,0.1);
           transition: all 0.3s ease;
         }
         .detail-description {
           max-width: 800px;
           margin: 0 auto 48px;
-          font-family: 'Outfit', sans-serif;
+          font-family: 'Noto Sans', sans-serif;
           font-size: 16px;
           line-height: 1.8;
           color: #4A4A4A;
@@ -366,7 +419,7 @@ const ActivitiesSection = ({ cmsData }) => {
           margin-bottom: 80px;
         }
         .highlights-title {
-          font-family: 'Outfit', sans-serif;
+          font-family: 'Noto Sans', sans-serif;
           font-size: 16px;
           font-weight: 500;
           color: #4A4A4A;
@@ -409,7 +462,7 @@ const ActivitiesSection = ({ cmsData }) => {
           justify-content: center;
         }
         .highlight-card-text {
-          font-family: 'Outfit', sans-serif;
+          font-family: 'Noto Sans', sans-serif;
           font-size: 15px;
           line-height: 1.6;
           color: #1a1a1a;
@@ -421,7 +474,7 @@ const ActivitiesSection = ({ cmsData }) => {
           text-align: center;
         }
         .perfect-for-title {
-          font-family: 'Lora', serif;
+          font-family: 'Abyssinica SIL', serif;
           font-size: 36px;
           font-weight: 400;
           margin-bottom: 24px;
@@ -435,20 +488,20 @@ const ActivitiesSection = ({ cmsData }) => {
           flex-wrap: wrap;
         }
         .perfect-for-item {
-          font-family: 'Outfit', sans-serif;
+          font-family: 'Noto Sans', sans-serif;
           font-size: 18px;
           color: #1a1a1a;
           font-weight: 500;
         }
         .booking-insight-title {
-          font-family: 'Lora', serif;
+          font-family: 'Abyssinica SIL', serif;
           font-size: 36px;
           font-weight: 400;
           margin-bottom: 16px;
           color: #1a1a1a;
         }
         .booking-insight-text {
-          font-family: 'Outfit', sans-serif;
+          font-family: 'Noto Sans', sans-serif;
           font-size: 16px;
           font-style: italic;
           color: #1a1a1a;
@@ -460,7 +513,7 @@ const ActivitiesSection = ({ cmsData }) => {
           align-items: center;
           justify-content: center;
           gap: 16px;
-          font-family: 'Outfit', sans-serif;
+          font-family: 'Noto Sans', sans-serif;
           font-size: 16px;
           color: #1a1a1a;
           opacity: 0.9;
@@ -505,7 +558,7 @@ const ActivitiesSection = ({ cmsData }) => {
         <div className="activities-hero" data-reveal>
           <div className="hero-text">
             <span style={{ 
-              fontFamily: "'Outfit', sans-serif", 
+              fontFamily: "'Noto Sans', sans-serif", 
               fontSize: '13px', 
               fontWeight: '700', 
               textTransform: 'uppercase', 
@@ -521,8 +574,8 @@ const ActivitiesSection = ({ cmsData }) => {
               {cmsData.hero_description || "The villa offers a rare balance, close to the energy of Saint-Tropez, yet set within complete privacy and calm..."}
             </p>
             <div className="hero-buttons">
-              <Link href="/book-your-stay" className="btn-book">Book Now</Link>
-              <Link href="/book-your-stay#location" className="btn-inquire">Inquire</Link>
+              <Link href="/book-your-stay#booking" className="btn-book">Book your stay</Link>
+              <Link href="/#queries" className="btn-inquire">Inquire</Link>
             </div>
           </div>
           <div className="hero-image-wrapper">
@@ -568,18 +621,6 @@ const ActivitiesSection = ({ cmsData }) => {
           </div>
         </div>
 
-        {/* Season Filter Bar */}
-        <div className="filter-nav" data-reveal>
-          {filters.map(f => (
-            <button 
-              key={f} 
-              className={`filter-btn ${activeFilter === f ? 'active' : ''}`}
-              onClick={() => setActiveFilter(f)}
-            >
-              {f}
-            </button>
-          ))}
-        </div>
 
         {/* Section 3: Scrollable Editorial Listing of Activities */}
         <div className="editorial-activities-list">
@@ -614,24 +655,12 @@ const ActivitiesSection = ({ cmsData }) => {
                     <span className="detail-subtitle">{activity.subtitle}</span>
                   </header>
 
-                  {/* Overlapping Image Gallery */}
-                  <div className="image-gallery-container">
-                    {sideImg1 && (
-                      <div className="side-image-preview left">
-                        <Image src={sideImg1} alt={`${activity.title} side 1`} fill style={{ objectFit: 'cover' }} unoptimized />
-                      </div>
-                    )}
-                    <div className="main-image-featured">
-                      {mainImgUrl && (
-                        <Image src={mainImgUrl} alt={activity.title} fill style={{ objectFit: 'cover' }} unoptimized />
-                      )}
-                    </div>
-                    {sideImg2 && (
-                      <div className="side-image-preview right">
-                        <Image src={sideImg2} alt={`${activity.title} side 2`} fill style={{ objectFit: 'cover' }} unoptimized />
-                      </div>
-                    )}
-                  </div>
+                  <ActivityCarousel 
+                    title={activity.title} 
+                    mainImgUrl={mainImgUrl} 
+                    sideImg1={sideImg1} 
+                    sideImg2={sideImg2} 
+                  />
 
                   {/* Description Paragraph */}
                   <div className="detail-description">
@@ -713,8 +742,8 @@ const ActivitiesSection = ({ cmsData }) => {
 
                   {/* Booking / Inquiry Buttons */}
                   <div className="detail-buttons">
-                    <Link href="/book-your-stay" className="btn-book" style={{ padding: '16px 44px' }}>Book Now</Link>
-                    <Link href="/book-your-stay#location" className="btn-inquire" style={{ padding: '16px 44px' }}>Inquire</Link>
+                    <Link href="/book-your-stay#booking" className="btn-book" style={{ padding: '16px 44px' }}>Book your stay</Link>
+                    <Link href="/#queries" className="btn-inquire" style={{ padding: '16px 44px' }}>Inquire</Link>
                   </div>
 
                   {/* Perfect For Section */}

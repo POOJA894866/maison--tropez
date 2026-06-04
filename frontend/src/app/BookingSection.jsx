@@ -200,21 +200,14 @@ export default function BookingSection({ label, heading, description }) {
                 *Available dates are shown in real time. Peak summer weeks book early.
               </p>
 
-              <button className="bk-submit-btn">Check availability</button>
+              <a href="/#queries" className="bk-submit-btn">Check availability</a>
             </div>
             
             <div className="bk-badge">
               *Summer bookings filling quickly
             </div>
           </div>
-
         </div>
-      </div>
-      {/* Decorative grey triangle top right */}
-      <div className="bk-triangle" aria-hidden="true">
-        <svg xmlns="http://www.w3.org/2000/svg" width="118" height="118" viewBox="0 0 118 118" fill="none">
-          <path d="M0 0H118V118L57.9433 60.0567L0 0Z" fill="#DEE3DE"/>
-        </svg>
       </div>
     </section>
   );

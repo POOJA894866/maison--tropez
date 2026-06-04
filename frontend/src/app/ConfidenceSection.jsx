@@ -6,13 +6,17 @@ const DEFAULT_ITEMS = [
   { text: "Trusted by guests returning each year", imagePath: "/images/b3.jpg" }
 ];
 
-export default function ConfidenceSection({ heading, items }) {
+export default function ConfidenceSection({ label, heading, description, items }) {
   const displayItems = (items && items.length > 0) ? items : DEFAULT_ITEMS;
 
   return (
     <section className="confidence-section">
+
+      
       <div className="conf-inner">
+        {label && <span className="conf-label">{label}</span>}
         <h2 className="conf-heading">{heading || "Book With Confidence"}</h2>
+        {description && <p className="conf-description">{description}</p>}
         
         <div className="conf-grid">
           {displayItems.map((item, i) => {
@@ -38,8 +42,14 @@ export default function ConfidenceSection({ heading, items }) {
             );
           })}
         </div>
+
+        <div className="conf-buttons">
+          <a href="/#queries" className="conf-btn-primary">Check availability</a>
+          <a href="#explore-villa" className="conf-btn-outline">Explore the villa</a>
+        </div>
       </div>
-      <div className="conf-triangle" aria-hidden="true" />
+      
+
     </section>
   );
 }

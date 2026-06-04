@@ -1,0 +1,289 @@
+{
+  "property": {
+    "name": "Maison Tropez",
+    "location": {
+      "address": "83310 Cogolin, France",
+      "latitude": 43.24068,
+      "longitude": 6.4907,
+      "mapUrl": "https://www.google.com/maps/place/83310+Cogolin,+France/@43.2406805,6.4907053,13z",
+      "embedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d46504.19937868435!2d6.490705270726925!3d43.2406805351871!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12cec901523f8905%3A0xd20e89f4dfad1cc5!2s83310%20Cogolin%2C%20France!5e0!3m2!1sen!2sin!4v1780052297323!5m2!1sen!2sin"
+    },
+    "mapConfig": {
+      "zoom": 12,
+      "tileLayerUrl": "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
+      "marker": {
+        "size": 44,
+        "backgroundColor": "#111111",
+        "borderColor": "#ffffff",
+        "borderWidth": "3.5px",
+        "iconSvg": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><polyline points=\"9 22 9 12 15 12 15 22\"/></svg>"
+      }
+    }
+  },
+  "activities": [
+    {
+      "id": "tennis-st-tropez",
+      "title": "Tennis Club St Tropez",
+      "category": "Activities",
+      "address": "Rte des Plages, 83990 Saint-Tropez",
+      "phone": "+33 (0) 4 94 97 15 52",
+      "latitude": 43.2505,
+      "longitude": 6.6433,
+      "mapUrl": "https://maps.google.com/?q=Tennis+Club+St+Tropez+Rte+des+Plages+83990+Saint-Tropez",
+      "description": "Premium tennis club near St Tropez offering clay and hard courts."
+    },
+    {
+      "id": "tennis-cogolin",
+      "title": "Tennis Club Cogolin",
+      "category": "Activities",
+      "address": "Chemin des Mines, 83310 Cogolin",
+      "phone": "+33 (0) 4 94 54 12 73",
+      "latitude": 43.2435,
+      "longitude": 6.5185,
+      "mapUrl": "https://maps.google.com/?q=Tennis+Club+Cogolin+Chemin+des+Mines+83310+Cogolin",
+      "description": "Local tennis courts with a friendly atmosphere."
+    },
+    {
+      "id": "tennis-polo",
+      "title": "Tennis Club Polo",
+      "category": "Activities",
+      "address": "199 Route de Bourrian, 83580 Gassin",
+      "phone": "+33 (0) 4 94 55 22 12",
+      "latitude": 43.2355,
+      "longitude": 6.5755,
+      "mapUrl": "https://maps.google.com/?q=Tennis+Club+Polo+Gassin",
+      "description": "Bespoke court settings located within the Polo Club grounds."
+    },
+    {
+      "id": "golf-beauvallon",
+      "title": "Golf Club de Beauvallon",
+      "category": "Activities",
+      "address": "Boulevard des Collines, 83120 Grimaud",
+      "phone": "+33 (0) 4 94 96 16 98",
+      "latitude": 43.2847,
+      "longitude": 6.5828,
+      "mapUrl": "https://maps.google.com/?q=Golf+Club+de+Beauvallon+Boulevard+des+Collines+83120+Grimaud",
+      "description": "Beautiful 18-hole golf course overlooking the Gulf of Saint-Tropez."
+    },
+    {
+      "id": "golf-st-tropez",
+      "title": "Golf de Saint-Tropez (Gassin)",
+      "category": "Activities",
+      "address": "Route du Club House, 83580 Gassin",
+      "phone": "+33 (0) 4 94 55 13 44",
+      "latitude": 43.2388,
+      "longitude": 6.6111,
+      "mapUrl": "https://maps.google.com/?q=Golf+de+Saint-Tropez+Gassin",
+      "description": "Exclusive signature championship golf course with spectacular views."
+    },
+    {
+      "id": "grimaud-aventure",
+      "title": "Grimaud Aventure",
+      "category": "Activities",
+      "address": "Chemin Bagatin, 83310 Grimaud",
+      "phone": "+33 (0) 6 22 76 63 29",
+      "latitude": 43.2736,
+      "longitude": 6.5208,
+      "mapUrl": "https://maps.google.com/?q=Grimaud+Aventure+Chemin+Bagatin+83310+Grimaud",
+      "description": "Action-packed tree climbing adventure park for family members of all ages."
+    },
+    {
+      "id": "karting-grimaud",
+      "title": "Karting de Grimaud",
+      "category": "Activities",
+      "address": "37 Carraire d'Aigo Puto, 83310 Grimaud",
+      "phone": "+33 (0) 4 94 56 00 12",
+      "latitude": 43.2641,
+      "longitude": 6.5352,
+      "mapUrl": "https://maps.google.com/?q=Karting+de+Grimaud+37+Carraire+d'Aigo+Puto+83310+Grimaud",
+      "description": "An 800m outdoor go-karting track open year-round for races and groups."
+    },
+    {
+      "id": "azur-park",
+      "title": "Azur Park",
+      "category": "Activities",
+      "address": "51 Rdpt de la Foux, 83580 Gassin",
+      "phone": "+33 (0) 4 94 56 48 39",
+      "latitude": 43.2678,
+      "longitude": 6.5841,
+      "mapUrl": "https://maps.google.com/?q=Azur+Park+51+Rdpt+de+la+Foux+83580+Gassin",
+      "description": "A lively evening amusement park offering over 35 rides and attractions."
+    }
+  ],
+  "places": [
+    {
+      "id": "fondation-carmignac",
+      "title": "Fondation Carmignac",
+      "category": "Places to See",
+      "address": "Île de Porquerolles, 83400 Hyères",
+      "phone": "+33 (0) 4 65 65 24 00",
+      "latitude": 43.0019,
+      "longitude": 6.2003,
+      "mapUrl": "https://maps.google.com/?q=Fondation+Carmignac+Porquerolles+Hyères",
+      "description": "Contemporary art museum set in a stunning national park on Porquerolles Island."
+    },
+    {
+      "id": "monastere-la-verne",
+      "title": "Monastère Notre-Dame de La Verne",
+      "category": "Places to See",
+      "address": "Route de la Verne, 83610 Collobrières",
+      "phone": "+33 (0) 4 94 43 48 29",
+      "latitude": 43.2392,
+      "longitude": 6.4028,
+      "mapUrl": "https://maps.google.com/?q=Monastère+Notre-Dame+de+Clémence+de+La+Verne",
+      "description": "Historic monastery nestled deep in the Maures forest offering calm and heritage."
+    },
+    {
+      "id": "commanderie-peyrassol",
+      "title": "Commanderie de Peyrassol",
+      "category": "Places to See",
+      "address": "RN 7, 83340 Flassans-sur-Issole",
+      "phone": "+33 (0) 4 94 69 71 02",
+      "latitude": 43.3719,
+      "longitude": 6.2305,
+      "mapUrl": "https://maps.google.com/?q=Commanderie+De+Peyrassol+Flassans-sur-Issole",
+      "description": "Renowned wine estate featuring a huge monumental outdoor sculpture park."
+    },
+    {
+      "id": "gorges-verdon",
+      "title": "Gorges du Verdon",
+      "category": "Places to See",
+      "address": "Gorges du Verdon, Provence, France",
+      "phone": "",
+      "latitude": 43.7497,
+      "longitude": 6.3167,
+      "mapUrl": "https://maps.google.com/?q=Gorges+du+Verdon+France",
+      "description": "Breathtaking canyon with turquoise waters and massive limestone cliffs."
+    }
+  ],
+  "restaurants": [
+    {
+      "id": "club-55",
+      "title": "Club 55",
+      "address": "43 Bd Patch, 83350 Ramatuelle",
+      "phone": "+33 (0)4 94 55 55 55",
+      "latitude": 43.2276,
+      "longitude": 6.6615
+    },
+    {
+      "id": "les-salins",
+      "title": "Les Salins",
+      "address": "340 Chem. des Salins, 83990 Saint-Tropez",
+      "phone": "+33 (0)4 94 97 15 66",
+      "latitude": 43.2680,
+      "longitude": 6.6800
+    },
+    {
+      "id": "indie-beach",
+      "title": "Indie beach",
+      "address": "Rte de Bonne Terrasse, 83350 Ramatuelle",
+      "phone": "+33 (0)4 94 79 81 04",
+      "latitude": 43.2085,
+      "longitude": 6.6625
+    },
+    {
+      "id": "la-tropezina",
+      "title": "La Tropezina",
+      "address": "4 Rte du Pinet, 83350 Ramatuelle",
+      "phone": "+33 (0)4 94 97 15 66",
+      "latitude": 43.2450,
+      "longitude": 6.6655
+    },
+    {
+      "id": "la-reserve-plage",
+      "title": "La Réserve Plage",
+      "address": "Chem. de l'EPI, 83350 Ramatuelle",
+      "phone": "+33 (0)4 94 96 39 88",
+      "latitude": 43.2215,
+      "longitude": 6.6618
+    },
+    {
+      "id": "gigi",
+      "title": "Gigi",
+      "address": "1050 Chem. des Barraques, 83350 Ramatuelle",
+      "phone": "+33 (0)4 20 40 00 30",
+      "latitude": 43.2245,
+      "longitude": 6.6600
+    },
+    {
+      "id": "bagatelle",
+      "title": "Bagatelle",
+      "address": "Les Tamaris, Chem. de Matarane, 83350 Ramatuelle",
+      "phone": "+33 (0)4 94 79 83 25",
+      "latitude": 43.2185,
+      "longitude": 6.6630
+    },
+    {
+      "id": "shellona",
+      "title": "Shellona",
+      "address": "842 Chem. des Tamaris, 83350 Ramatuelle",
+      "phone": "+33 (0)4 94 43 87 34",
+      "latitude": 43.2165,
+      "longitude": 6.6635
+    },
+    {
+      "id": "casa-amor",
+      "title": "Casa amor",
+      "address": "1095 Chemin des Tamaris, 83350 Ramatuelle",
+      "phone": "+33 (0)4 94 43 91 49",
+      "latitude": 43.2150,
+      "longitude": 6.6640
+    },
+    {
+      "id": "la-brigantine",
+      "title": "La Brigantine",
+      "address": "Colline Saint Michel, Boulevard Abel Faivre, Quartier de Gigaro, 83420 La Croix-Valmer",
+      "phone": "+33 (0)4 22 73 22 51",
+      "latitude": 43.1895,
+      "longitude": 6.5645
+    },
+    {
+      "id": "la-verdoyante",
+      "title": "La verdoyante",
+      "address": "866 Chemin de la Verdoyante, 83580 Gassin",
+      "phone": "+33 (0)4 94 56 16 23",
+      "latitude": 43.2374,
+      "longitude": 6.5902
+    },
+    {
+      "id": "kinugawa",
+      "title": "Kinugawa",
+      "address": "2452 Route des plages, 83350 Ramatuelle",
+      "phone": "+33 (0)4 94 81 65 16",
+      "latitude": 43.2305,
+      "longitude": 6.6540
+    },
+    {
+      "id": "l-opera",
+      "title": "L'opéra",
+      "address": "Résidence du Port, 83990 Saint-Tropez",
+      "phone": "+33 (0)4 94 49 51 31",
+      "latitude": 43.2718,
+      "longitude": 6.6385
+    },
+    {
+      "id": "le-cafe",
+      "title": "Le café",
+      "address": "Trav. des Lices, 83990 Saint-Tropez",
+      "phone": "+33 (0)4 94 97 44 69",
+      "latitude": 43.2686,
+      "longitude": 6.6408
+    },
+    {
+      "id": "pablo",
+      "title": "Pablo",
+      "address": "Trav. des Lices, 83990 Saint-Tropez",
+      "phone": "+33 (0)4 94 97 11 33",
+      "latitude": 43.2687,
+      "longitude": 6.6410
+    },
+    {
+      "id": "sauvageonne",
+      "title": "Sauvageonne",
+      "address": "Rte de Bonne Terrasse, 83350 Ramatuelle",
+      "phone": "+33 (0)4 22 47 08 08",
+      "latitude": 43.2075,
+      "longitude": 6.6630
+    }
+  ]
+}

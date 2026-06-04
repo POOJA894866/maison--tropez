@@ -105,7 +105,7 @@ export default function ActivityDetailContent({ activity: rawActivity }) {
         .activity-detail-page {
           max-width: 1440px;
           margin: 0 auto;
-          padding: 112px 40px;
+          padding: 60px 40px;
           text-align: center;
         }
         .detail-top-label {
@@ -118,14 +118,7 @@ export default function ActivityDetailContent({ activity: rawActivity }) {
           margin-bottom: 24px;
           display: block;
         }
-        .detail-title {
-          font-family: 'Abyssinica SIL', serif;
-          font-size: 64px;
-          font-weight: 300;
-          color: #1a1a1a;
-          margin-bottom: 24px;
-          line-height: 1.1;
-        }
+
         .detail-subtitle {
           font-family: 'Noto Sans', sans-serif;
           font-size: 18px;
@@ -337,13 +330,7 @@ export default function ActivityDetailContent({ activity: rawActivity }) {
             marginBottom: '16px', 
             display: 'block' 
           }}>{getSeasonLabel(activity)}</span>
-          <h1 className="detail-title" style={{ 
-            fontFamily: "'Abyssinica SIL', serif", 
-            fontSize: '72px', 
-            fontWeight: '400', 
-            color: '#1a1a1a', 
-            marginBottom: '16px' 
-          }}>{activity.title}</h1>
+          <h1 className="detail-title">{activity.title}</h1>
           <span className="detail-subtitle" style={{ 
             fontFamily: "'Noto Sans', sans-serif", 
             fontSize: '20px', 
@@ -358,18 +345,19 @@ export default function ActivityDetailContent({ activity: rawActivity }) {
           display: 'flex', 
           alignItems: 'center', 
           justifyContent: 'center', 
-          margin: '0 -100px 80px',
+          margin: '0 auto 80px',
+          maxWidth: '1200px',
           position: 'relative',
           zIndex: 1
         }}>
           {sideImg1 && (
-            <div className="side-image-preview" style={{ 
-              flex: '0 0 280px', 
-              height: '460px', 
+              <div className="side-image-preview" style={{ 
+              flex: '0 0 200px', 
+              height: '320px', 
               position: 'relative', 
-              borderRadius: '24px', 
+              borderRadius: '16px', 
               overflow: 'hidden', 
-              marginRight: '-100px',
+              marginRight: '-40px',
               zIndex: 1,
               opacity: '0.8'
             }}>
@@ -377,13 +365,13 @@ export default function ActivityDetailContent({ activity: rawActivity }) {
             </div>
           )}
           <div className="main-image-featured" style={{ 
-            flex: '0 0 800px', 
-            height: '560px', 
+            flex: '0 0 560px', 
+            height: '380px', 
             position: 'relative', 
-            borderRadius: '32px', 
+            borderRadius: '20px', 
             overflow: 'hidden', 
             zIndex: 2,
-            boxShadow: '0 32px 64px rgba(0,0,0,0.12)'
+            boxShadow: '0 20px 40px rgba(0,0,0,0.1)'
           }}>
             {mainImgUrl && (
               <Image src={mainImgUrl} alt={activity.title} fill style={{ objectFit: 'cover' }} unoptimized />
@@ -391,12 +379,12 @@ export default function ActivityDetailContent({ activity: rawActivity }) {
           </div>
           {sideImg2 && (
             <div className="side-image-preview" style={{ 
-              flex: '0 0 280px', 
-              height: '460px', 
+              flex: '0 0 200px', 
+              height: '320px', 
               position: 'relative', 
-              borderRadius: '24px', 
+              borderRadius: '16px', 
               overflow: 'hidden', 
-              marginLeft: '-100px',
+              marginLeft: '-40px',
               zIndex: 1,
               opacity: '0.8'
             }}>
@@ -484,7 +472,7 @@ export default function ActivityDetailContent({ activity: rawActivity }) {
           </div>
         )}
         <div className="detail-buttons" style={{ display: 'flex', justifyContent: 'center', gap: '20px', marginBottom: '100px' }}>
-          <button style={{ 
+          <a href="/book-your-stay#booking" style={{ 
             background: '#6B8067', 
             color: '#fff', 
             padding: '18px 48px', 
@@ -492,9 +480,11 @@ export default function ActivityDetailContent({ activity: rawActivity }) {
             border: 'none', 
             fontSize: '16px', 
             fontWeight: '600',
-            cursor: 'pointer'
-          }}>Book Now</button>
-          <button style={{ 
+            cursor: 'pointer',
+            textDecoration: 'none',
+            display: 'inline-block'
+          }}>Book your stay</a>
+          <a href="/#queries" style={{ 
             background: 'transparent', 
             color: '#6B8067', 
             padding: '18px 48px', 
@@ -502,8 +492,10 @@ export default function ActivityDetailContent({ activity: rawActivity }) {
             border: '1px solid #6B8067', 
             fontSize: '16px', 
             fontWeight: '600',
-            cursor: 'pointer'
-          }}>Inquire</button>
+            cursor: 'pointer',
+            textDecoration: 'none',
+            display: 'inline-block'
+          }}>Inquire</a>
         </div>
 
         {activity.stats && activity.stats.length > 0 && (

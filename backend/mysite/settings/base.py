@@ -185,3 +185,8 @@ WAGTAILADMIN_BASE_URL = "http://example.com"
 WAGTAILDOCS_EXTENSIONS = ['csv', 'docx', 'key', 'odt', 'pdf', 'pptx', 'rtf', 'txt', 'xlsx', 'zip']
 
 CORS_ALLOW_ALL_ORIGINS = True # Simplified for local dev
+
+# Email settings
+DEFAULT_FROM_EMAIL = "Maison Tropez <noreply@maisontropez.com>"
+CONTACT_FORM_RECIPIENT_LIST = ["poojashetty00001@gmail.com"]
+

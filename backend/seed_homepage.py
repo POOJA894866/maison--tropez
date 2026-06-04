@@ -42,7 +42,7 @@ def run():
     home_page.rg_image_caption_desc = "The forest and silence create the perfect foundation for practice and restoration."
 
     # Outdoor Living
-    home_page.olp_label = "Outdoor Living & Pool"
+    home_page.olp_label = "Essentials"
     home_page.olp_heading = "What the villa offers to make your stay seamless"
     home_page.olp_description_1 = "Outdoor living here is effortless and inviting with long lunches under the shade drift into evenings that stretch gently into the night, offering space to gather with others or simply sit back and breathe."
     home_page.olp_description_2 = "Just steps away, the pool becomes a natural extension of this rhythm, a place to cool off, unwind, or spend entire days lounging by the water, where some of the best memories quietly take shape."
